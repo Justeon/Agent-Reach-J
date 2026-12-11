@@ -4,9 +4,9 @@
 
 ## 路由
 - Muse 已有能力优先：GitHub 连接器、普通网页搜索/阅读、X/Instagram/Facebook/Threads 等已有连接器或浏览器、已连接账号。
-- Agent Reach 只补：B站、V2EX、YouTube 字幕/视频信息。
+- Agent Reach 只补：B站、V2EX、YouTube 字幕/视频信息、linux.do（Discourse 公开 JSON，只读免登录；Cloudflare 可能拦机房 IP，报错不重试）。
 - 小红书、Reddit 用户不用，已移除暴露，不登录、不测试。
-- 代码层已只注册以上 3 个渠道；其他上游渠道（xiaohongshu/reddit/github/web/twitter/facebook/instagram/linkedin/boss/xueqiu/xiaoyuzhou）不暴露。
+- 代码层已只注册以上 4 个渠道；其他上游渠道（xiaohongshu/reddit/github/web/twitter/facebook/instagram/linkedin/boss/xueqiu/xiaoyuzhou）不暴露。
 
 ## 安全边界
 - 只读：不发帖、不评论、不点赞、不私信、不关注。
