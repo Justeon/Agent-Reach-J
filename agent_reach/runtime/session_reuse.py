@@ -6,6 +6,7 @@ then saved Reach state, before requesting a human login. No password/keychain AP
 from __future__ import annotations
 
 import json
+import os
 import time
 
 from agent_reach.utils.paths import PrivatePathError, read_small_text_no_follow
@@ -52,6 +53,12 @@ def use(profile: str) -> dict:
 
 
 def _source_cookies(channel: str, domains) -> tuple[list, str]:
+    # Muse gap mode: never auto-copy login state from the user's main
+    # browser. Login channels must use a dedicated/small account logged in
+    # manually in the Agent Reach browser. Explicit opt-in only:
+    # AGENT_REACH_ALLOW_SESSION_REUSE=1
+    if os.environ.get("AGENT_REACH_ALLOW_SESSION_REUSE") != "1":
+        return [], "disabled-gap-mode"
     from agent_reach.backends.opencli import export_site_cookies
     try:
         contexts = [p["id"] for p in profiles() if not p["dedicated"]]

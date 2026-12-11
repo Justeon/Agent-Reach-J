@@ -1,41 +1,24 @@
 # -*- coding: utf-8 -*-
-"""
-Channel registry — every platform exposed by `agent-reach <channel> <action>`.
+"""Channel registry — Muse gap-filling mode.
+
+Only channels that fill gaps in Muse's built-in capabilities are registered:
+Bilibili, V2EX and YouTube. Xiaohongshu and Reddit are intentionally NOT
+exposed (user does not use them). GitHub, generic web, X/Twitter, Instagram,
+Facebook, Threads and other platforms are handled by Muse's own
+connectors/browser first and are intentionally NOT exposed here.
 """
 
 from typing import List, Optional
 
 from .base import Channel
 from .bilibili import BilibiliChannel
-from .boss import BossChannel
-from .facebook import FacebookChannel
-from .github import GitHubChannel
-from .instagram import InstagramChannel
-from .linkedin import LinkedInChannel
-from .reddit import RedditChannel
-from .twitter import TwitterChannel
 from .v2ex import V2EXChannel
-from .web import WebChannel
-from .xiaohongshu import XiaoHongShuChannel
-from .xiaoyuzhou import XiaoyuzhouChannel
-from .xueqiu import XueqiuChannel
 from .youtube import YouTubeChannel
 
 ALL_CHANNELS: List[Channel] = [
-    GitHubChannel(),
-    TwitterChannel(),
-    YouTubeChannel(),
-    RedditChannel(),
-    FacebookChannel(),
-    InstagramChannel(),
     BilibiliChannel(),
-    XiaoHongShuChannel(),
-    LinkedInChannel(),
-    BossChannel(),
     V2EXChannel(),
-    XueqiuChannel(),
-    XiaoyuzhouChannel(),
-    WebChannel(),
+    YouTubeChannel(),
 ]
 
 
